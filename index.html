@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroPlay - Documentação Completa</title>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans" style="font-family: 'Inter', sans-serif;">
+    
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-30 hidden lg:block">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex items-center px-6 py-5 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-gray-900">NEURO</h1>
+                        <p class="text-xs text-orange-600 font-semibold">PLAY</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="#visao-geral" class="nav-item active" data-section="visao-geral">
+                    <i class="fas fa-home mr-3"></i>
+                    Visão Geral
+                </a>
+                <a href="#arquitetura" class="nav-item" data-section="arquitetura">
+                    <i class="fas fa-sitemap mr-3"></i>
+                    Arquitetura
+                </a>
+                <a href="#usuarios" class="nav-item" data-section="usuarios">
+                    <i class="fas fa-users mr-3"></i>
+                    Tipos de Usuários
+                </a>
+                <a href="#funcionalidades" class="nav-item" data-section="funcionalidades">
+                    <i class="fas fa-cogs mr-3"></i>
+                    Funcionalidades
+                </a>
+                <a href="#avaliacao" class="nav-item" data-section="avaliacao">
+                    <i class="fas fa-clipboard-check mr-3"></i>
+                    Sistema de Avaliação
+                </a>
+                <a href="#relatorios" class="nav-item" data-section="relatorios">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Relatórios
+                </a>
+                <a href="#treinos" class="nav-item" data-section="treinos">
+                    <i class="fas fa-dumbbell mr-3"></i>
+                    Sistema de Treinos
+                </a>
+                <a href="#tecnologias" class="nav-item" data-section="tecnologias">
+                    <i class="fas fa-code mr-3"></i>
+                    Tecnologias
+                </a>
+                <a href="#instalacao" class="nav-item" data-section="instalacao">
+                    <i class="fas fa-download mr-3"></i>
+                    Instalação
+                </a>
+                <a href="#estrutura" class="nav-item" data-section="estrutura">
+                    <i class="fas fa-folder-tree mr-3"></i>
+                    Estrutura
+                </a>
+                <a href="#banco-dados" class="nav-item" data-section="banco-dados">
+                    <i class="fas fa-database mr-3"></i>
+                    Banco de Dados
+                </a>
+                <a href="#seguranca" class="nav-item" data-section="seguranca">
+                    <i class="fas fa-shield-alt mr-3"></i>
+                    Segurança
+                </a>
+                <a href="#api-endpoints" class="nav-item" data-section="api-endpoints">
+                    <i class="fas fa-plug mr-3"></i>
+                    APIs e Endpoints
+                </a>
+                <a href="#fluxos-operacionais" class="nav-item" data-section="fluxos-operacionais">
+                    <i class="fas fa-project-diagram mr-3"></i>
+                    Fluxos Operacionais
+                </a>
+                <a href="#manutencao" class="nav-item" data-section="manutencao">
+                    <i class="fas fa-tools mr-3"></i>
+                    Manutenção
+                </a>
+                <a href="#troubleshooting" class="nav-item" data-section="troubleshooting">
+                    <i class="fas fa-bug mr-3"></i>
+                    Troubleshooting
+                </a>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-button" class="lg:hidden fixed top-4 left-4 z-40 bg-white p-3 rounded-lg shadow-md text-gray-600 hover:text-gray-800">
+        <i class="fas fa-bars text-xl"></i>
+    </button>
+    
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+    
+    <!-- Mobile Sidebar -->
+    <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-gray-900">NEURO</h1>
+                        <p class="text-xs text-orange-600 font-semibold">PLAY</p>
+                    </div>
+                </div>
+                <button id="mobile-close" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="#visao-geral" class="nav-item active mobile-nav" data-section="visao-geral">
+                    <i class="fas fa-home mr-3"></i>
+                    Visão Geral
+                </a>
+                <a href="#arquitetura" class="nav-item mobile-nav" data-section="arquitetura">
+                    <i class="fas fa-sitemap mr-3"></i>
+                    Arquitetura
+                </a>
+                <a href="#usuarios" class="nav-item mobile-nav" data-section="usuarios">
+                    <i class="fas fa-users mr-3"></i>
+                    Tipos de Usuários
+                </a>
+                <a href="#funcionalidades" class="nav-item mobile-nav" data-section="funcionalidades">
+                    <i class="fas fa-cogs mr-3"></i>
+                    Funcionalidades
+                </a>
+                <a href="#avaliacao" class="nav-item mobile-nav" data-section="avaliacao">
+                    <i class="fas fa-clipboard-check mr-3"></i>
+                    Sistema de Avaliação
+                </a>
+                <a href="#relatorios" class="nav-item mobile-nav" data-section="relatorios">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Relatórios
+                </a>
+                <a href="#treinos" class="nav-item mobile-nav" data-section="treinos">
+                    <i class="fas fa-dumbbell mr-3"></i>
+                    Sistema de Treinos
+                </a>
+                <a href="#tecnologias" class="nav-item mobile-nav" data-section="tecnologias">
+                    <i class="fas fa-code mr-3"></i>
+                    Tecnologias
+                </a>
+                <a href="#instalacao" class="nav-item mobile-nav" data-section="instalacao">
+                    <i class="fas fa-download mr-3"></i>
+                    Instalação
+                </a>
+                <a href="#estrutura" class="nav-item mobile-nav" data-section="estrutura">
+                    <i class="fas fa-folder-tree mr-3"></i>
+                    Estrutura
+                </a>
+                <a href="#banco-dados" class="nav-item mobile-nav" data-section="banco-dados">
+                    <i class="fas fa-database mr-3"></i>
+                    Banco de Dados
+                </a>
+                <a href="#seguranca" class="nav-item mobile-nav" data-section="seguranca">
+                    <i class="fas fa-shield-alt mr-3"></i>
+                    Segurança
+                </a>
+                <a href="#api-endpoints" class="nav-item mobile-nav" data-section="api-endpoints">
+                    <i class="fas fa-plug mr-3"></i>
+                    APIs e Endpoints
+                </a>
+                <a href="#fluxos-operacionais" class="nav-item mobile-nav" data-section="fluxos-operacionais">
+                    <i class="fas fa-project-diagram mr-3"></i>
+                    Fluxos Operacionais
+                </a>
+                <a href="#manutencao" class="nav-item mobile-nav" data-section="manutencao">
+                    <i class="fas fa-tools mr-3"></i>
+                    Manutenção
+                </a>
+                <a href="#troubleshooting" class="nav-item mobile-nav" data-section="troubleshooting">
+                    <i class="fas fa-bug mr-3"></i>
+                    Troubleshooting
+                </a>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <div class="lg:pl-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-20">
+            <div class="px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">
+                            NeuroPlay
+                        </h1>
+                        <p class="text-sm text-gray-600 mt-1">Sistema de Avaliação Infantil - Documentação Completa</p>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-4">
+                        <a href="../index.php" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-200 text-sm font-medium">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Voltar ao Sistema
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content Area -->
+        <main class="px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Visão Geral -->
+            <section id="visao-geral" class="content-section">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-orange-100 rounded-lg mr-4">
+                            <i class="fas fa-info-circle text-2xl text-orange-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Visão Geral do Projeto</h2>
+                            <p class="text-gray-600">Sistema completo para avaliação e acompanhamento do desenvolvimento infantil</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-lg p-6 border border-orange-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                                <i class="fas fa-bullseye text-orange-600 mr-2"></i>
+                                Sobre o Sistema
+                            </h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                O <strong>NeuroPlay</strong> é um sistema web completo para avaliação e acompanhamento do desenvolvimento infantil, 
+                                desenvolvido especificamente para a <strong>Casa do Corujinha</strong> como parte do projeto PEX da 
+                                <strong>Faculdade Descomplica</strong>. O sistema implementa uma hierarquia robusta de permissões com 4 tipos de usuários, 
+                                permitindo avaliação profissional, geração de relatórios detalhados e distribuição de treinos direcionados.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mt-3">
+                                <strong>Desenvolvido por:</strong> João Victor De Freitas Rodrigues
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mt-6">
+                            <div class="bg-blue-50 rounded-lg p-5 border border-blue-200">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-users text-blue-600 text-xl mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800">Multi-Usuário</h4>
+                                </div>
+                                <p class="text-sm text-gray-600">4 níveis hierárquicos de permissões com controle de acesso granular</p>
+                            </div>
+                            
+                            <div class="bg-green-50 rounded-lg p-5 border border-green-200">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-clipboard-check text-green-600 text-xl mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800">Avaliação Inteligente</h4>
+                                </div>
+                                <p class="text-sm text-gray-600">Sistema cumulativo baseado em idade com categorias de desenvolvimento</p>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-lg p-5 border border-purple-200">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-chart-line text-purple-600 text-xl mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800">Acompanhamento</h4>
+                                </div>
+                                <p class="text-sm text-gray-600">Relatórios detalhados e treinos direcionados para desenvolvimento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Arquitetura -->
+            <section id="arquitetura" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-blue-100 rounded-lg mr-4">
+                            <i class="fas fa-sitemap text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Arquitetura do Sistema</h2>
+                            <p class="text-gray-600">Estrutura hierárquica e organização do projeto</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-layer-group text-blue-600 mr-2"></i>
+                                Estrutura de Usuários e Permissões
+                            </h3>
+                            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-4">
+                                        <div class="flex items-start">
+                                            <div class="w-3 h-3 bg-yellow-500 rounded-full mt-2 mr-3"></div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">Superusuário (ADM)</h4>
+                                                <p class="text-sm text-gray-600">Acesso total ao sistema</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start pl-6">
+                                            <div class="w-3 h-3 bg-purple-500 rounded-full mt-2 mr-3"></div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">Supervisor</h4>
+                                                <p class="text-sm text-gray-600">Gerenciamento global</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start pl-12">
+                                            <div class="w-3 h-3 bg-blue-500 rounded-full mt-2 mr-3"></div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">Coordenador</h4>
+                                                <p class="text-sm text-gray-600">Gestão de unidade</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start pl-20">
+                                            <div class="w-3 h-3 bg-green-500 rounded-full mt-2 mr-3"></div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">Avaliador (AT)</h4>
+                                                <p class="text-sm text-gray-600">Avaliação e treinos</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-3">Fluxo de Permissões</h4>
+                                        <ul class="space-y-2 text-sm text-gray-600">
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                                Acesso baseado em hierarquia
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                                Filtros automáticos por tipo
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                                Controle de unidades
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                                Logs de auditoria
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tipos de Usuários -->
+            <section id="usuarios" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-purple-100 rounded-lg mr-4">
+                            <i class="fas fa-users text-2xl text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Tipos de Usuários</h2>
+                            <p class="text-gray-600">Hierarquia e responsabilidades de cada nível</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Superusuário -->
+                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg p-6 border border-yellow-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-crown text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">Superusuário</h3>
+                                    <p class="text-sm text-gray-600">Acesso Total</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <span>Gerenciar todas as unidades</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <span>Criar/editar/deletar todos os usuários</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <span>Acessar todos os relatórios e dados</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <span>Personalizar sistema (cores, logo)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <span>Acessar logs de auditoria completos</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Supervisor -->
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-user-shield text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">Supervisor</h3>
+                                    <p class="text-sm text-gray-600">Gerenciamento Global</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                    <span>Gerenciar supervisores e coordenadores</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                    <span>Distribuir avaliadores para coordenadores</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                    <span>Cadastrar e gerenciar crianças</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                    <span>Gerar relatórios e distribuir treinos</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                    <span>Gerenciar categorias e perguntas</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Coordenador -->
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-user-tie text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">Coordenador</h3>
+                                    <p class="text-sm text-gray-600">Gestão de Unidade</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                    <span>Avaliar crianças da sua unidade</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                    <span>Gerenciar avaliadores (ATs) da unidade</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                    <span>Acessar relatórios da unidade</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                    <span>Distribuir treinos para ATs</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                    <span>Cadastrar crianças na unidade</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Avaliador -->
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-user-check text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">Avaliador (AT)</h3>
+                                    <p class="text-sm text-gray-600">Avaliação e Treinos</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Avaliar apenas crianças atribuídas</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Executar treinos específicos</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Registrar progresso das crianças</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Continuar avaliações iniciadas</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Acessar seu histórico de atividades</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Funcionalidades -->
+            <section id="funcionalidades" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-green-100 rounded-lg mr-4">
+                            <i class="fas fa-cogs text-2xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Funcionalidades Principais</h2>
+                            <p class="text-gray-600">Recursos e capacidades do sistema</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition duration-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-child text-blue-600 text-lg"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">Gestão de Crianças</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Cadastro completo com dados pessoais e familiares
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Informações escolares e de saúde
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Histórico de avaliações
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Sistema de matrículas
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Filtros e busca avançada
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition duration-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-users-cog text-purple-600 text-lg"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">Gerenciamento de Usuários</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Cadastro de avaliadores, coordenadores e supervisores
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Atribuição de crianças a avaliadores
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Distribuição de avaliadores para coordenadores
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Controle de unidades
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition duration-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-building text-orange-600 text-lg"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">Gerenciamento de Unidades</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Criação e edição de unidades
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Configuração de cores e ordem
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Hierarquia de unidades
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition duration-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-palette text-pink-600 text-lg"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">Personalização</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Upload de logo personalizado
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Configuração de cores do sistema
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Nome do sistema customizável
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    Favicon personalizado
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sistema de Avaliação -->
+            <section id="avaliacao" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-indigo-100 rounded-lg mr-4">
+                            <i class="fas fa-clipboard-check text-2xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Sistema de Avaliação</h2>
+                            <p class="text-gray-600">Avaliação cumulativa baseada em idade</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 rounded-lg p-6 border border-indigo-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-calendar-alt text-indigo-600 mr-2"></i>
+                                Sistema Cumulativo por Idade
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">0-1 anos</h4>
+                                    <p class="text-sm text-gray-600">Apenas perguntas de 0-12 meses</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">2 anos</h4>
+                                    <p class="text-sm text-gray-600">0-12 meses + 13-24 meses</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">3 anos</h4>
+                                    <p class="text-sm text-gray-600">0-12 + 13-24 + 25-36 meses</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">6+ anos</h4>
+                                    <p class="text-sm text-gray-600">Todas as perguntas (0-72 meses)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-list text-indigo-600 mr-2"></i>
+                                Categorias de Desenvolvimento
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200 hover:shadow-md transition duration-200">
+                                    <div class="flex items-center mb-3">
+                                        <i class="fas fa-users text-blue-600 text-xl mr-3"></i>
+                                        <h4 class="font-semibold text-gray-800">Socialização</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Interação social, comunicação e relacionamentos</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200 hover:shadow-md transition duration-200">
+                                    <div class="flex items-center mb-3">
+                                        <i class="fas fa-running text-green-600 text-xl mr-3"></i>
+                                        <h4 class="font-semibold text-gray-800">Desenvolvimento Motor</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Habilidades motoras grossas e finas</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200 hover:shadow-md transition duration-200">
+                                    <div class="flex items-center mb-3">
+                                        <i class="fas fa-brain text-purple-600 text-xl mr-3"></i>
+                                        <h4 class="font-semibold text-gray-800">Desenvolvimento Cognitivo</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Pensamento, memória e resolução de problemas</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200 hover:shadow-md transition duration-200">
+                                    <div class="flex items-center mb-3">
+                                        <i class="fas fa-heart text-pink-600 text-xl mr-3"></i>
+                                        <h4 class="font-semibold text-gray-800">Desenvolvimento Emocional</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Regulação emocional e expressão de sentimentos</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 rounded-lg p-5 border border-yellow-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                                <i class="fas fa-star text-yellow-600 mr-2"></i>
+                                Recursos da Interface
+                            </h3>
+                            <ul class="grid md:grid-cols-2 gap-3 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-600 mr-2"></i>
+                                    Barra de progresso por categoria
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-600 mr-2"></i>
+                                    Salvamento automático de respostas
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-600 mr-2"></i>
+                                    Sistema de continuidade entre avaliadores
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-600 mr-2"></i>
+                                    Validação de permissões por tipo de usuário
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Relatórios -->
+            <section id="relatorios" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-blue-100 rounded-lg mr-4">
+                            <i class="fas fa-chart-bar text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Sistema de Relatórios</h2>
+                            <p class="text-gray-600">Geração e análise de relatórios detalhados</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-file-alt text-blue-600 mr-2"></i>
+                                Características dos Relatórios
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-user-shield text-blue-600 mr-2"></i>
+                                        Permissões
+                                    </h4>
+                                    <p class="text-sm text-gray-600">Apenas Supervisores e Coordenadores podem gerar relatórios</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-filter text-blue-600 mr-2"></i>
+                                        Filtro de Falhas
+                                    </h4>
+                                    <p class="text-sm text-gray-600">Apenas questões marcadas como "NÃO" são incluídas</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2"></i>
+                                        Formato Afirmativo
+                                    </h4>
+                                    <p class="text-sm text-gray-600">Mostra o que precisa ser desenvolvido de forma clara</p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                                        Informações Completas
+                                    </h4>
+                                    <p class="text-sm text-gray-600">Dados da criança, avaliador e estatísticas detalhadas</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6 border border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-list-ul text-blue-600 mr-2"></i>
+                                Conteúdo dos Relatórios
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-child text-orange-500 mr-3 mt-1"></i>
+                                    <div>
+                                        <strong>Dados da Criança:</strong> Nome, idade, matrícula e informações pessoais
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-user text-blue-500 mr-3 mt-1"></i>
+                                    <div>
+                                        <strong>Dados do Avaliador:</strong> Nome e informações do profissional responsável
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chart-pie text-green-500 mr-3 mt-1"></i>
+                                    <div>
+                                        <strong>Estatísticas:</strong> Percentuais por categoria e resultados gerais
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-target text-purple-500 mr-3 mt-1"></i>
+                                    <div>
+                                        <strong>Habilidades a Desenvolver:</strong> Lista formatada de questões não atingidas
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-comment text-pink-500 mr-3 mt-1"></i>
+                                    <div>
+                                        <strong>Observações e Sugestões:</strong> Campo para observações e sugestões de treinamento
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sistema de Treinos -->
+            <section id="treinos" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-green-100 rounded-lg mr-4">
+                            <i class="fas fa-dumbbell text-2xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Sistema de Treinos</h2>
+                            <p class="text-gray-600">Distribuição e execução de treinos direcionados</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-route text-green-600 mr-2"></i>
+                                Fluxo de Trabalho
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Avaliação</h4>
+                                        <p class="text-sm text-gray-600">Coordenador/Supervisor ou AT avalia a criança e identifica habilidades não desenvolvidas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Identificação de Falhas</h4>
+                                        <p class="text-sm text-gray-600">Sistema filtra automaticamente questões marcadas como "NÃO"</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Relatório</h4>
+                                        <p class="text-sm text-gray-600">Supervisor/Coordenador gera relatório das falhas identificadas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Distribuição</h4>
+                                        <p class="text-sm text-gray-600">Supervisor distribui treinos específicos para ATs baseados nas falhas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Execução</h4>
+                                        <p class="text-sm text-gray-600">ATs executam treinos direcionados para desenvolver habilidades específicas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">6</div>
+                                    <div class="flex-1 bg-white rounded-lg p-4 border border-gray-200">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Acompanhamento</h4>
+                                        <p class="text-sm text-gray-600">Sistema monitora progresso e atualiza status automaticamente</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-3">
+                                    <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Status: Pendente</h4>
+                                <p class="text-sm text-gray-600">Treino atribuído aguardando início</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                    <i class="fas fa-spinner text-blue-600 text-xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Status: Em Andamento</h4>
+                                <p class="text-sm text-gray-600">Treino sendo executado pelo AT</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                    <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Status: Concluído</h4>
+                                <p class="text-sm text-gray-600">Treino finalizado com sucesso</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tecnologias -->
+            <section id="tecnologias" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-purple-100 rounded-lg mr-4">
+                            <i class="fas fa-code text-2xl text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Tecnologias Utilizadas</h2>
+                            <p class="text-gray-600">Stack tecnológico do projeto</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fab fa-php text-blue-600 mr-2"></i>
+                                Backend
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-blue-600 mr-2"></i>
+                                    <strong>PHP 7.4+</strong> - Linguagem de programação orientada a objetos
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-blue-600 mr-2"></i>
+                                    <strong>PDO</strong> - Interface de acesso a banco de dados
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-blue-600 mr-2"></i>
+                                    <strong>MySQL 8.0+</strong> - Sistema de gerenciamento de banco de dados
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6 border border-orange-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fab fa-html5 text-orange-600 mr-2"></i>
+                                Frontend
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-orange-600 mr-2"></i>
+                                    <strong>HTML5</strong> - Estrutura semântica
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-orange-600 mr-2"></i>
+                                    <strong>CSS3</strong> - Estilização moderna
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-orange-600 mr-2"></i>
+                                    <strong>JavaScript (Vanilla)</strong> - Interatividade
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-orange-600 mr-2"></i>
+                                    <strong>TailwindCSS</strong> - Framework CSS utility-first
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-palette text-green-600 mr-2"></i>
+                                Bibliotecas e Ferramentas
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-600 mr-2"></i>
+                                    <strong>Font Awesome 6.0</strong> - Ícones vetoriais
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-600 mr-2"></i>
+                                    <strong>Chart.js</strong> - Gráficos e visualizações
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-600 mr-2"></i>
+                                    <strong>Google Fonts (Inter)</strong> - Tipografia moderna
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-6 border border-red-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-shield-alt text-red-600 mr-2"></i>
+                                Segurança
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-red-600 mr-2"></i>
+                                    <strong>Validações Customizadas</strong> - Proteção contra dados inválidos
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-red-600 mr-2"></i>
+                                    <strong>Rate Limiting</strong> - Proteção contra abuso
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-red-600 mr-2"></i>
+                                    <strong>Logs de Auditoria</strong> - Rastreamento de ações
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-red-600 mr-2"></i>
+                                    <strong>CSRF Protection</strong> - Proteção contra ataques CSRF
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-gradient-to-r from-indigo-50 to-indigo-100 rounded-lg p-6 border border-indigo-200">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-mobile-alt text-indigo-600 mr-2"></i>
+                            PWA (Progressive Web App)
+                        </h3>
+                        <p class="text-sm text-gray-700 mb-3">
+                            O sistema também suporta funcionalidades PWA, permitindo instalação como aplicativo e funcionamento offline através de Service Workers.
+                        </p>
+                        <ul class="grid md:grid-cols-2 gap-2 text-sm text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-2"></i>
+                                Service Workers para cache
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-2"></i>
+                                Manifest para instalação
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-2"></i>
+                                Funcionamento offline
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-2"></i>
+                                Ícones e tema customizáveis
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Instalação -->
+            <section id="instalacao" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-blue-100 rounded-lg mr-4">
+                            <i class="fas fa-download text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Instalação</h2>
+                            <p class="text-gray-600">Guia de instalação do sistema</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-yellow-50 rounded-lg p-5 border border-yellow-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                Requisitos do Sistema
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                    <strong>PHP 7.4 ou superior</strong> - Recomendado PHP 8.0+
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                    <strong>MySQL 8.0 ou superior</strong> - Banco de dados relacional
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                    <strong>Servidor web</strong> - Apache ou Nginx
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                    <strong>Extensões PHP:</strong> PDO, PDO_MySQL, mbstring, json
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-list-ol text-blue-600 mr-2"></i>
+                                Passos de Instalação
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Clone/Download do Projeto</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Baixe ou clone o repositório do projeto para o servidor web.</p>
+                                            <code class="text-xs bg-gray-100 px-2 py-1 rounded">git clone [repository-url]</code>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Configurar Banco de Dados</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Crie o banco de dados e execute o script SQL:</p>
+                                            <ul class="text-xs text-gray-600 space-y-1 ml-4 list-disc">
+                                                <li>Criar banco de dados: <code class="bg-gray-100 px-1 rounded">CREATE DATABASE neuroplay;</code></li>
+                                                <li>Executar o arquivo: <code class="bg-gray-100 px-1 rounded">database.sql</code></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Configurar Conexão</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Edite o arquivo de configuração com suas credenciais:</p>
+                                            <code class="text-xs bg-gray-100 px-2 py-1 rounded block">config/database.php</code>
+                                            <p class="text-xs text-gray-500 mt-2">Configure: host, database, username, password</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Executar Instalação</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Acesse o arquivo de instalação no navegador:</p>
+                                            <code class="text-xs bg-gray-100 px-2 py-1 rounded">install.php</code>
+                                            <p class="text-xs text-gray-500 mt-2">Clique em "Instalar Sistema" para criar todas as tabelas</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Acessar o Sistema</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Após a instalação, acesse a página de login:</p>
+                                            <code class="text-xs bg-gray-100 px-2 py-1 rounded">login.php</code>
+                                            <p class="text-xs text-gray-500 mt-2">Use as credenciais padrão ou crie um novo usuário</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-5 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                                <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                                Permissões de Arquivos
+                            </h3>
+                            <p class="text-sm text-gray-700 mb-2">Certifique-se de que as seguintes pastas tenham permissão de escrita:</p>
+                            <ul class="space-y-1 text-sm text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-folder text-green-600 mr-2"></i>
+                                    <code class="bg-gray-100 px-2 py-1 rounded text-xs">logs/</code> - Para logs do sistema
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-folder text-green-600 mr-2"></i>
+                                    <code class="bg-gray-100 px-2 py-1 rounded text-xs">cache/</code> - Para cache do sistema
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-folder text-green-600 mr-2"></i>
+                                    <code class="bg-gray-100 px-2 py-1 rounded text-xs">assets/uploads/</code> - Para uploads de imagens
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Estrutura -->
+            <section id="estrutura" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-gray-100 rounded-lg mr-4">
+                            <i class="fas fa-folder-tree text-2xl text-gray-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Estrutura do Projeto</h2>
+                            <p class="text-gray-600">Organização de diretórios e arquivos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 font-mono text-sm">
+                        <pre class="text-gray-700 whitespace-pre-wrap">neuroplay/
+├── assets/                     # Recursos estáticos
+│   ├── favicon.ico
+│   ├── logo.png
+│   └── uploads/               # Uploads de imagens
+├── components/                # Componentes reutilizáveis
+│   ├── notification.php
+│   └── modern-cards.php
+├── config/                    # Configurações do sistema
+│   ├── auth.php              # Autenticação e permissões
+│   ├── database.php          # Conexão com banco de dados
+│   ├── functions.php         # Funções auxiliares
+│   ├── personalizacao.php    # Sistema de personalização
+│   ├── security.php          # Segurança básica
+│   └── cache.php             # Sistema de cache
+├── css/                      # Estilos CSS
+│   ├── modern-design.css
+│   └── notifications.css
+├── js/                       # Scripts JavaScript
+│   ├── ajax-navigation.js
+│   ├── notifications.js
+│   ├── loading-system.js
+│   └── sidebar-ajax.js
+├── logs/                     # Logs do sistema
+│   ├── rate_limit.json
+│   └── security.log
+├── cache/                    # Cache do sistema
+├── dashboard.php             # Dashboard principal
+├── login.php                 # Página de login
+├── gerenciar_*.php           # Páginas de gerenciamento
+├── cadastrar_*.php           # Páginas de cadastro
+├── avaliar.php               # Sistema de avaliação
+├── relatorios.php            # Relatórios
+├── treinos_ats.php           # Sistema de treinos
+├── database.sql              # Estrutura do banco de dados
+└── install.php               # Script de instalação</pre>
+                    </div>
+                    
+                    <div class="mt-6 grid md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-5 border border-gray-200">
+                            <h3 class="font-semibold text-gray-800 mb-3">
+                                <i class="fas fa-file-code text-blue-600 mr-2"></i>
+                                Arquivos Principais PHP
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">dashboard.php</code> - Dashboard principal</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">login.php</code> - Autenticação</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">avaliar.php</code> - Avaliação de crianças</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">relatorios.php</code> - Geração de relatórios</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">treinos_ats.php</code> - Sistema de treinos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-5 border border-gray-200">
+                            <h3 class="font-semibold text-gray-800 mb-3">
+                                <i class="fas fa-database text-green-600 mr-2"></i>
+                                Banco de Dados
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">database.sql</code> - Estrutura completa</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">usuarios</code> - Tabela de usuários</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">criancas</code> - Tabela de crianças</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">avaliacoes</code> - Avaliações realizadas</li>
+                                <li><code class="bg-gray-100 px-2 py-1 rounded">treinos_distribuidos</code> - Treinos atribuídos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Banco de Dados -->
+            <section id="banco-dados" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-green-100 rounded-lg mr-4">
+                            <i class="fas fa-database text-2xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Estrutura do Banco de Dados</h2>
+                            <p class="text-gray-600">Modelo de dados completo e relacionamentos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-table text-green-600 mr-2"></i>
+                                Tabelas Principais
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-users text-blue-500 mr-2"></i>
+                                        usuarios
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Armazena todos os usuários do sistema com seus tipos e permissões.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>nome</strong> VARCHAR(255) NOT NULL</div>
+                                        <div><strong>email</strong> VARCHAR(255) UNIQUE NOT NULL</div>
+                                        <div><strong>senha</strong> VARCHAR(255) NOT NULL (hash bcrypt)</div>
+                                        <div><strong>tipo</strong> ENUM('superusuario', 'supervisor', 'coordenador', 'at')</div>
+                                        <div><strong>unidade_id</strong> INT FOREIGN KEY → unidades(id)</div>
+                                        <div><strong>crp</strong> VARCHAR(20) NULL (para profissionais)</div>
+                                        <div><strong>ativo</strong> BOOLEAN DEFAULT TRUE</div>
+                                        <div><strong>criado_em</strong> TIMESTAMP</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-child text-orange-500 mr-2"></i>
+                                        criancas
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Dados completos das crianças cadastradas no sistema.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>nome</strong> VARCHAR(255) NOT NULL</div>
+                                        <div><strong>data_nascimento</strong> DATE NOT NULL</div>
+                                        <div><strong>sexo</strong> ENUM('M', 'F')</div>
+                                        <div><strong>matricula</strong> VARCHAR(20) UNIQUE (formato: MAT{unidade_id}{sequencial})</div>
+                                        <div><strong>unidade_id</strong> INT FOREIGN KEY → unidades(id)</div>
+                                        <div><strong>nome_mae, nome_pai</strong> VARCHAR(255)</div>
+                                        <div><strong>endereco, bairro, cep, municipio, uf</strong> VARCHAR</div>
+                                        <div><strong>telefone, email</strong> VARCHAR</div>
+                                        <div><strong>diagnostico_tea</strong> ENUM('SIM (Laudo)', 'Não (Em investigação)', 'Não (Suspeitas)')</div>
+                                        <div><strong>principal_queixa</strong> TEXT</div>
+                                        <div><strong>ativo</strong> BOOLEAN DEFAULT TRUE</div>
+                                        <div><strong>criado_em</strong> TIMESTAMP</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-clipboard-check text-purple-500 mr-2"></i>
+                                        avaliacoes
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Registra todas as avaliações realizadas no sistema.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>crianca_id</strong> INT FOREIGN KEY → criancas(id)</div>
+                                        <div><strong>avaliador_id</strong> INT FOREIGN KEY → usuarios(id)</div>
+                                        <div><strong>formulario_id</strong> INT FOREIGN KEY → formularios(id)</div>
+                                        <div><strong>data_avaliacao</strong> TIMESTAMP</div>
+                                        <div><strong>total_perguntas</strong> INT DEFAULT 0</div>
+                                        <div><strong>total_acertos</strong> INT DEFAULT 0</div>
+                                        <div><strong>percentual_acerto</strong> DECIMAL(5,2)</div>
+                                        <div><strong>finalizada</strong> BOOLEAN DEFAULT FALSE</div>
+                                        <div><strong>observacoes</strong> TEXT</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-check-circle text-indigo-500 mr-2"></i>
+                                        respostas
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Armazena as respostas individuais de cada pergunta da avaliação.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>avaliacao_id</strong> INT FOREIGN KEY → avaliacoes(id)</div>
+                                        <div><strong>pergunta_id</strong> INT FOREIGN KEY → perguntas(id)</div>
+                                        <div><strong>valor</strong> DECIMAL(2,1) CHECK (valor IN (0, 0.5, 1))</div>
+                                        <div><strong>observacoes_categoria</strong> TEXT</div>
+                                        <div><strong>UNIQUE KEY</strong> (avaliacao_id, pergunta_id)</div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">
+                                        <strong>Valores:</strong> 0 = Não, 0.5 = Parcialmente, 1 = Sim
+                                    </p>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-question-circle text-yellow-500 mr-2"></i>
+                                        perguntas
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Perguntas do formulário organizadas por categoria e faixa etária.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>categoria_id</strong> INT FOREIGN KEY → categorias(id)</div>
+                                        <div><strong>texto_pergunta</strong> TEXT NOT NULL</div>
+                                        <div><strong>faixa_etaria_min</strong> INT DEFAULT 0 (em meses ou anos)</div>
+                                        <div><strong>faixa_etaria_max</strong> INT DEFAULT 6 (em meses ou anos)</div>
+                                        <div><strong>ordem</strong> INT DEFAULT 0</div>
+                                        <div><strong>treino_sugerido</strong> TEXT NULL</div>
+                                        <div><strong>ativo</strong> BOOLEAN DEFAULT TRUE</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-dumbbell text-green-500 mr-2"></i>
+                                        treinos_distribuidos
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Registra a distribuição de treinos para ATs.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>crianca_id</strong> INT FOREIGN KEY → criancas(id)</div>
+                                        <div><strong>at_id</strong> INT FOREIGN KEY → usuarios(id)</div>
+                                        <div><strong>coordenador_id</strong> INT FOREIGN KEY → usuarios(id)</div>
+                                        <div><strong>status</strong> ENUM('pendente', 'em_andamento', 'concluido')</div>
+                                        <div><strong>observacoes</strong> TEXT</div>
+                                        <div><strong>data_distribuicao</strong> TIMESTAMP</div>
+                                        <div><strong>data_finalizacao</strong> TIMESTAMP NULL</div>
+                                        <div><strong>ativo</strong> BOOLEAN DEFAULT TRUE</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-file-alt text-blue-500 mr-2"></i>
+                                        relatorio_unico
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">Relatórios unificados gerados a partir das avaliações.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono">
+                                        <div><strong>id</strong> INT PRIMARY KEY AUTO_INCREMENT</div>
+                                        <div><strong>avaliacao_id</strong> INT UNIQUE FOREIGN KEY → avaliacoes(id)</div>
+                                        <div><strong>autor_id</strong> INT FOREIGN KEY → usuarios(id)</div>
+                                        <div><strong>info1_texto</strong> TEXT (informações gerais)</div>
+                                        <div><strong>profissionais</strong> TEXT (equipe envolvida)</div>
+                                        <div><strong>plano_ensino</strong> TEXT (PEI)</div>
+                                        <div><strong>habilidades</strong> TEXT (habilidades a desenvolver)</div>
+                                        <div><strong>status</strong> ENUM('pendente', 'em_progresso', 'concluido')</div>
+                                        <div><strong>token_publico</strong> VARCHAR(64) UNIQUE (para acesso público)</div>
+                                        <div><strong>data_finalizacao</strong> TIMESTAMP NULL</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-project-diagram text-blue-600 mr-2"></i>
+                                Relacionamentos (Foreign Keys)
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white rounded p-4 border border-gray-200">
+                                    <h4 class="font-semibold mb-2">Hierarquia de Usuários</h4>
+                                    <ul class="space-y-1 text-gray-600">
+                                        <li>usuarios.unidade_id → unidades.id</li>
+                                        <li>avaliador_crianca.avaliador_id → usuarios.id</li>
+                                        <li>avaliador_crianca.crianca_id → criancas.id</li>
+                                        <li>coordenador_crianca.coordenador_id → usuarios.id</li>
+                                        <li>coordenador_crianca.crianca_id → criancas.id</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded p-4 border border-gray-200">
+                                    <h4 class="font-semibold mb-2">Sistema de Avaliação</h4>
+                                    <ul class="space-y-1 text-gray-600">
+                                        <li>avaliacoes.crianca_id → criancas.id</li>
+                                        <li>avaliacoes.avaliador_id → usuarios.id</li>
+                                        <li>avaliacoes.formulario_id → formularios.id</li>
+                                        <li>respostas.avaliacao_id → avaliacoes.id</li>
+                                        <li>respostas.pergunta_id → perguntas.id</li>
+                                        <li>perguntas.categoria_id → categorias.id</li>
+                                        <li>categorias.formulario_id → formularios.id</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded p-4 border border-gray-200">
+                                    <h4 class="font-semibold mb-2">Sistema de Treinos</h4>
+                                    <ul class="space-y-1 text-gray-600">
+                                        <li>treinos_distribuidos.crianca_id → criancas.id</li>
+                                        <li>treinos_distribuidos.at_id → usuarios.id</li>
+                                        <li>treinos_distribuidos.coordenador_id → usuarios.id</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded p-4 border border-gray-200">
+                                    <h4 class="font-semibold mb-2">Relatórios</h4>
+                                    <ul class="space-y-1 text-gray-600">
+                                        <li>relatorio_unico.avaliacao_id → avaliacoes.id</li>
+                                        <li>relatorio_unico.autor_id → usuarios.id</li>
+                                        <li>relatorio_unico_categorias.avaliacao_id → avaliacoes.id</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 rounded-lg p-6 border border-yellow-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                                Índices e Otimizações
+                            </h3>
+                            <div class="space-y-3 text-sm text-gray-700">
+                                <div class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <div>
+                                        <strong>Índices Únicos:</strong> email em usuarios, matricula em criancas, token_publico em relatorio_unico
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <div>
+                                        <strong>Índices Compostos:</strong> (avaliacao_id, pergunta_id) em respostas, (avaliador_id, crianca_id) em avaliador_crianca
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <div>
+                                        <strong>Índices de Performance:</strong> ativo, tipo em usuarios; ativo, unidade_id em criancas; finalizada em avaliacoes
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-check text-yellow-600 mr-2 mt-1"></i>
+                                    <div>
+                                        <strong>Charset:</strong> utf8mb4_unicode_ci para suporte completo a caracteres especiais e emojis
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Segurança -->
+            <section id="seguranca" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-red-100 rounded-lg mr-4">
+                            <i class="fas fa-shield-alt text-2xl text-red-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Segurança do Sistema</h2>
+                            <p class="text-gray-600">Medidas de segurança implementadas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-lg p-6 border border-red-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-lock text-red-600 mr-2"></i>
+                                Autenticação e Autorização
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-key text-red-500 mr-2"></i>
+                                        Hash de Senhas
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-2">Todas as senhas são armazenadas usando bcrypt (password_hash do PHP).</p>
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded block">password_hash($senha, PASSWORD_DEFAULT)</code>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-user-shield text-red-500 mr-2"></i>
+                                        Controle de Sessão
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-2">Sessões PHP com validação de IP, timeout automático e regeneração de ID.</p>
+                                    <ul class="text-xs text-gray-600 space-y-1">
+                                        <li>• Validação de IP address</li>
+                                        <li>• Timeout de inatividade</li>
+                                        <li>• Regeneração de session ID</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-ban text-red-500 mr-2"></i>
+                                        Rate Limiting
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-2">Proteção contra ataques de força bruta no login.</p>
+                                    <ul class="text-xs text-gray-600 space-y-1">
+                                        <li>• Máximo 5 tentativas por 5 minutos</li>
+                                        <li>• Bloqueio automático após limite</li>
+                                        <li>• Logs de tentativas suspeitas</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">
+                                        <i class="fas fa-check-double text-red-500 mr-2"></i>
+                                        Verificação de Permissões
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-2">Verificação em múltiplas camadas (funções, middleware, queries).</p>
+                                    <ul class="text-xs text-gray-600 space-y-1">
+                                        <li>• Funções de verificação (verificarLogin, verificarSupervisor, etc.)</li>
+                                        <li>• Filtros automáticos por tipo de usuário</li>
+                                        <li>• Validação em nível de banco de dados</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-shield-virus text-blue-600 mr-2"></i>
+                                Proteção contra Ataques
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">CSRF Protection</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Tokens CSRF em todos os formulários críticos.</p>
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded block">validateCSRFRequest()</code>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">SQL Injection</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Prepared Statements (PDO) em todas as queries.</p>
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded block">$stmt->prepare() + $stmt->execute()</code>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">XSS Protection</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Sanitização de entrada e escape de saída.</p>
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded block">htmlspecialchars(), filter_var()</code>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2">Validação de Entrada</h4>
+                                    <p class="text-sm text-gray-600 mb-2">Validação rigorosa de todos os dados de entrada.</p>
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded block">SecurityEnhanced::validateInput()</code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-clipboard-list text-green-600 mr-2"></i>
+                                Logs de Auditoria
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Todos os eventos críticos são registrados na tabela <code class="bg-gray-100 px-1 rounded">logs_auditoria</code>:</p>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Login/Logout:</strong> Sucessos e falhas com IP e User-Agent
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Criação/Edição/Exclusão:</strong> Usuários, crianças, avaliações, relatórios
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Atividades Suspeitas:</strong> Tentativas de acesso não autorizado, rate limit excedido
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Geração de Relatórios:</strong> Quem gerou, quando e para qual avaliação
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-lg p-6 border border-purple-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-file-upload text-purple-600 mr-2"></i>
+                                Segurança de Uploads
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Validação de Tipo:</strong> Apenas imagens (JPEG, PNG, GIF, SVG)
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Validação de Dimensões:</strong> Verificação de tamanho mínimo e máximo
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Nomes Seguros:</strong> Renomeação de arquivos com timestamp para evitar conflitos
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Diretório Isolado:</strong> Uploads em pasta separada com permissões restritas
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- APIs e Endpoints -->
+            <section id="api-endpoints" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-indigo-100 rounded-lg mr-4">
+                            <i class="fas fa-plug text-2xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">APIs e Endpoints AJAX</h2>
+                            <p class="text-gray-600">Endpoints para comunicação assíncrona</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 rounded-lg p-6 border border-indigo-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-code text-indigo-600 mr-2"></i>
+                                Endpoints Disponíveis
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-semibold text-gray-800">
+                                            <i class="fas fa-users text-blue-500 mr-2"></i>
+                                            ajax_avaliadores_supervisor.php
+                                        </h4>
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">GET</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-2">Retorna lista de avaliadores (ATs) para um supervisor.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono mb-2">
+                                        <div><strong>Parâmetros:</strong></div>
+                                        <div>• supervisor_id (INT) - ID do supervisor</div>
+                                        <div><strong>Retorno:</strong> JSON array de avaliadores</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-semibold text-gray-800">
+                                            <i class="fas fa-child text-orange-500 mr-2"></i>
+                                            ajax_treinos_crianca.php
+                                        </h4>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">GET</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-2">Retorna treinos disponíveis para uma criança específica.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono mb-2">
+                                        <div><strong>Parâmetros:</strong></div>
+                                        <div>• crianca_id (INT) - ID da criança</div>
+                                        <div><strong>Retorno:</strong> JSON array de treinos</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-semibold text-gray-800">
+                                            <i class="fas fa-sort-numeric-up text-purple-500 mr-2"></i>
+                                            ajax_proxima_ordem.php
+                                        </h4>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">GET</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-2">Retorna o próximo número de ordem para categorias ou perguntas.</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs font-mono mb-2">
+                                        <div><strong>Parâmetros:</strong></div>
+                                        <div>• tipo (STRING) - 'categoria' ou 'pergunta'</div>
+                                        <div>• categoria_id (INT) - ID da categoria (se tipo = 'pergunta')</div>
+                                        <div><strong>Retorno:</strong> JSON { "proxima_ordem": INT }</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 rounded-lg p-6 border border-yellow-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                                Formato de Resposta Padrão
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Todos os endpoints retornam JSON no seguinte formato:</p>
+                                <pre class="bg-gray-50 rounded p-3 text-xs font-mono overflow-x-auto"><code>{
+    "success": true|false,
+    "data": {...},
+    "message": "Mensagem de sucesso ou erro",
+    "error": "Detalhes do erro (se houver)"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Fluxos Operacionais -->
+            <section id="fluxos-operacionais" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-purple-100 rounded-lg mr-4">
+                            <i class="fas fa-project-diagram text-2xl text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Fluxos Operacionais Detalhados</h2>
+                            <p class="text-gray-600">Processos passo a passo do sistema</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-clipboard-check text-purple-600 mr-2"></i>
+                                Fluxo Completo de Avaliação
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Seleção da Criança</h4>
+                                            <p class="text-sm text-gray-600 mb-2">
+                                                <strong>Quem:</strong> Coordenador, Supervisor ou AT<br>
+                                                <strong>Onde:</strong> Dashboard → "Avaliar Criança" ou página específica de seleção<br>
+                                                <strong>Ação:</strong> Selecionar criança da lista (filtrada por permissões)
+                                            </p>
+                                            <div class="bg-gray-50 rounded p-2 text-xs">
+                                                <strong>Validação:</strong> Verifica se usuário tem permissão para avaliar a criança selecionada
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Cálculo de Faixa Etária</h4>
+                                            <p class="text-sm text-gray-600 mb-2">
+                                                <strong>Sistema calcula automaticamente:</strong><br>
+                                                • Idade da criança em anos e meses<br>
+                                                • Faixa máxima avaliada (anos completos, limitado a 6 anos)<br>
+                                                • Perguntas a serem exibidas (cumulativas)
+                                            </p>
+                                            <div class="bg-gray-50 rounded p-2 text-xs">
+                                                <strong>Exemplo:</strong> Criança com 2 anos e 8 meses → vê perguntas de 0-12 meses + 13-24 meses
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Preenchimento do Formulário</h4>
+                                            <p class="text-sm text-gray-600 mb-2">
+                                                <strong>Interface:</strong> Formulário organizado por categorias<br>
+                                                <strong>Respostas:</strong> Sim (1.0), Parcialmente (0.5), Não (0.0)<br>
+                                                <strong>Salvamento:</strong> Automático ao responder cada pergunta
+                                            </p>
+                                            <div class="bg-gray-50 rounded p-2 text-xs">
+                                                <strong>Recursos:</strong> Barra de progresso por categoria, observações opcionais
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-800 mb-2">Finalização da Avaliação</h4>
+                                            <p class="text-sm text-gray-600 mb-2">
+                                                <strong>Ação:</strong> Clicar em "Finalizar Avaliação"<br>
+                                                <strong>Sistema calcula:</strong> Total de perguntas, acertos, percentual<br>
+                                                <strong>Status:</strong> Avaliação marcada como finalizada
+                                            </p>
+                                            <div class="bg-gray-50 rounded p-2 text-xs">
+                                                <strong>Continuidade:</strong> Outro avaliador pode continuar avaliação não finalizada
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-file-alt text-blue-600 mr-2"></i>
+                                Fluxo de Geração de Relatório
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Acesso ao Relatório</h4>
+                                            <p class="text-sm text-gray-600">Supervisor/Coordenador acessa "Relatórios" → Seleciona avaliação finalizada</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Filtro de Falhas</h4>
+                                            <p class="text-sm text-gray-600">Sistema filtra automaticamente apenas questões marcadas como "NÃO" (valor = 0)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Preenchimento do Relatório</h4>
+                                            <p class="text-sm text-gray-600">Preencher campos: Info1, Profissionais, Plano de Ensino, Análises por Categoria</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">4</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Finalização</h4>
+                                            <p class="text-sm text-gray-600">Marcar como concluído → Relatório disponível para impressão/visualização pública</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-dumbbell text-green-600 mr-2"></i>
+                                Fluxo de Distribuição de Treinos
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Identificação de Necessidades</h4>
+                                            <p class="text-sm text-gray-600">Após avaliação, sistema identifica habilidades não desenvolvidas (respostas = 0)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Distribuição</h4>
+                                            <p class="text-sm text-gray-600">Coordenador/Supervisor acessa "Distribuir Treinos" → Seleciona criança e AT → Confirma</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Execução</h4>
+                                            <p class="text-sm text-gray-600">AT acessa "Meus Treinos" → Visualiza treinos pendentes → Executa atividades</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">4</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800 mb-1">Acompanhamento</h4>
+                                            <p class="text-sm text-gray-600">AT atualiza status (em andamento → concluído) → Coordenador monitora progresso</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Manutenção -->
+            <section id="manutencao" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-yellow-100 rounded-lg mr-4">
+                            <i class="fas fa-tools text-2xl text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Manutenção do Sistema</h2>
+                            <p class="text-gray-600">Tarefas de manutenção e boas práticas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-6 border border-yellow-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-database text-yellow-600 mr-2"></i>
+                                Backup do Banco de Dados
+                            </h3>
+                            <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                <h4 class="font-semibold text-gray-800 mb-3">Backup Manual via MySQL</h4>
+                                <pre class="bg-gray-50 rounded p-3 text-xs font-mono overflow-x-auto mb-3"><code>mysqldump -u root -p neuroplay > backup_$(date +%Y%m%d_%H%M%S).sql</code></pre>
+                                
+                                <h4 class="font-semibold text-gray-800 mb-3 mt-4">Backup Automatizado (Cron)</h4>
+                                <pre class="bg-gray-50 rounded p-3 text-xs font-mono overflow-x-auto mb-3"><code># Adicionar ao crontab (crontab -e)
+0 2 * * * mysqldump -u root -pSENHA neuroplay > /backups/neuroplay_$(date +\%Y\%m\%d).sql</code></pre>
+                                
+                                <div class="bg-blue-50 rounded p-3 border border-blue-200 mt-3">
+                                    <p class="text-sm text-gray-700">
+                                        <strong>Frequência Recomendada:</strong> Diário para produção, semanal para desenvolvimento
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-broom text-blue-600 mr-2"></i>
+                                Limpeza de Cache
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">O sistema possui cache automático que expira após determinado tempo. Para limpeza manual:</p>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Cache de Arquivos:</strong> Deletar conteúdo da pasta <code class="bg-gray-100 px-1 rounded">cache/</code>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-blue-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Cache de Rate Limit:</strong> Limpar <code class="bg-gray-100 px-1 rounded">logs/rate_limit.json</code> se necessário
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-file-alt text-green-600 mr-2"></i>
+                                Rotação de Logs
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Logs devem ser rotacionados periodicamente para evitar crescimento excessivo:</p>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>logs/security.log:</strong> Rotacionar mensalmente ou quando atingir 10MB
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>logs/development.log:</strong> Limpar semanalmente em desenvolvimento
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Logs do Banco:</strong> Tabela <code class="bg-gray-100 px-1 rounded">logs_auditoria</code> pode ser arquivada após 1 ano
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-lg p-6 border border-purple-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-sync-alt text-purple-600 mr-2"></i>
+                                Atualizações e Migrações
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Ao atualizar o sistema:</p>
+                                <ol class="space-y-2 text-sm text-gray-700 list-decimal list-inside">
+                                    <li>Fazer backup completo do banco de dados</li>
+                                    <li>Fazer backup dos arquivos (especialmente <code class="bg-gray-100 px-1 rounded">assets/uploads/</code>)</li>
+                                    <li>Verificar arquivos SQL de migração em <code class="bg-gray-100 px-1 rounded">docs/</code></li>
+                                    <li>Executar migrações em ordem cronológica</li>
+                                    <li>Testar funcionalidades críticas</li>
+                                    <li>Verificar logs de erro</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="content-section hidden">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex items-center mb-6">
+                        <div class="p-3 bg-red-100 rounded-lg mr-4">
+                            <i class="fas fa-bug text-2xl text-red-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Troubleshooting</h2>
+                            <p class="text-gray-600">Soluções para problemas comuns</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-lg p-6 border border-red-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                                Problemas Comuns e Soluções
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-times-circle text-red-500 mr-2"></i>
+                                        Erro de Conexão com Banco de Dados
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Mensagem "Erro de conexão" ao acessar o sistema</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar se MySQL/MariaDB está rodando</li>
+                                            <li>Verificar credenciais em <code class="bg-gray-200 px-1 rounded">config/database.php</code></li>
+                                            <li>Verificar se o banco 'neuroplay' existe</li>
+                                            <li>Verificar permissões do usuário do banco</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-lock text-red-500 mr-2"></i>
+                                        Erro de Permissão ao Fazer Upload
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Erro ao fazer upload de imagens (logo, favicon, etc.)</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar permissões da pasta <code class="bg-gray-200 px-1 rounded">assets/uploads/</code> (deve ser 755 ou 775)</li>
+                                            <li>Verificar se o usuário do servidor web tem permissão de escrita</li>
+                                            <li>Verificar espaço em disco disponível</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-user-times text-red-500 mr-2"></i>
+                                        Usuário Não Consegue Fazer Login
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Credenciais corretas mas login falha</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar se usuário está ativo (campo 'ativo' = 1 na tabela usuarios)</li>
+                                            <li>Verificar se não excedeu rate limit (aguardar 5 minutos)</li>
+                                            <li>Verificar logs em <code class="bg-gray-200 px-1 rounded">logs/security.log</code></li>
+                                            <li>Resetar senha se necessário (via banco de dados ou superusuário)</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-eye-slash text-red-500 mr-2"></i>
+                                        Dados Não Aparecem para Usuário
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Usuário não vê crianças/avaliações que deveria ver</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar tipo de usuário (AT só vê crianças atribuídas)</li>
+                                            <li>Verificar se criança está atribuída ao AT (tabela avaliador_crianca)</li>
+                                            <li>Verificar unidade_id do usuário e da criança</li>
+                                            <li>Verificar se registros estão marcados como ativos (ativo = 1)</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-calculator text-red-500 mr-2"></i>
+                                        Cálculo de Idade/Faixa Etária Incorreto
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Perguntas erradas sendo exibidas na avaliação</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar se data_nascimento está correta no banco</li>
+                                            <li>Verificar formato da data (deve ser YYYY-MM-DD)</li>
+                                            <li>Verificar lógica de cálculo em <code class="bg-gray-200 px-1 rounded">avaliar.php</code> (linhas 69-90)</li>
+                                            <li>Verificar faixa_etaria_min e faixa_etaria_max das perguntas</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-5 border border-gray-200">
+                                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                        <i class="fas fa-file-alt text-red-500 mr-2"></i>
+                                        Relatório Não Gera ou Está Incompleto
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3"><strong>Sintomas:</strong> Erro ao gerar relatório ou dados faltando</p>
+                                    <div class="bg-gray-50 rounded p-3 text-xs">
+                                        <strong>Soluções:</strong>
+                                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                                            <li>Verificar se avaliação está finalizada (finalizada = 1)</li>
+                                            <li>Verificar se há respostas registradas na tabela respostas</li>
+                                            <li>Verificar permissões (apenas Supervisor/Coordenador podem gerar)</li>
+                                            <li>Verificar logs de erro do PHP</li>
+                                            <li>Limpar cache e tentar novamente</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-search text-blue-600 mr-2"></i>
+                                Verificação de Logs
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Para diagnosticar problemas, verifique os seguintes logs:</p>
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <h4 class="font-semibold mb-2">Arquivos de Log</h4>
+                                        <ul class="space-y-1 text-gray-600">
+                                            <li>• <code class="bg-gray-100 px-1 rounded">logs/security.log</code> - Tentativas de login, atividades suspeitas</li>
+                                            <li>• <code class="bg-gray-100 px-1 rounded">logs/development.log</code> - Erros de desenvolvimento</li>
+                                            <li>• <code class="bg-gray-100 px-1 rounded">logs/rate_limit.json</code> - Controle de rate limiting</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold mb-2">Logs do Banco de Dados</h4>
+                                        <ul class="space-y-1 text-gray-600">
+                                            <li>• <code class="bg-gray-100 px-1 rounded">logs_auditoria</code> - Todas as ações dos usuários</li>
+                                            <li>• Logs de erro do MySQL (verificar configuração do servidor)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                <i class="fas fa-phone text-green-600 mr-2"></i>
+                                Suporte Adicional
+                            </h3>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <p class="text-sm text-gray-600 mb-3">Se o problema persistir:</p>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Documentar o problema:</strong> Capturar mensagens de erro, passos para reproduzir, tipo de usuário afetado
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Verificar versão do PHP:</strong> Sistema requer PHP 7.4+ (recomendado 8.0+)
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Verificar extensões PHP:</strong> PDO, PDO_MySQL, mbstring, json devem estar habilitadas
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                                        <div>
+                                            <strong>Consultar documentação:</strong> Revisar esta documentação completa para entender o funcionamento
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-12">
+            <div class="px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <p class="text-sm text-gray-600">
+                            <strong>NeuroPlay</strong> - Sistema de Avaliação Infantil
+                        </p>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Desenvolvido para <strong>Casa do Corujinha</strong> - Projeto PEX Faculdade Descomplica
+                        </p>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Desenvolvido por <strong>João Victor De Freitas Rodrigues</strong>
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                        <span>© 2025 NeuroPlay</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
